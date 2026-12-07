@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "node scripts/build.mjs && echo 'Built site/dist. Production for secpath.sjapathway.com is deployed from SJA-Pathway/AIPath (hub/), the shared Worker for all Path sites.'"
   },
   "devDependencies": {
     "wrangler": "^4.65.0"
