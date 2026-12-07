@@ -1,0 +1,19 @@
+{
+  "name": "secpath",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Defensive, client-side security tooling: password auditing, JWT inspection, security-header checks and Web Crypto encryption helpers.",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./lib/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "issues": "node scripts/make-issues.mjs",
+    "verify": "sh scripts/verify-local.sh"
+  },
+  "homepage": "https://secpath.sjapathway.com",
+  "repository": "github:SJA-Pathway/SecPath"
+}

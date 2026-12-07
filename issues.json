@@ -1,0 +1,871 @@
+[
+  {
+    "title": "[SEC-001] Add a \"copy passphrase\" button to the generator",
+    "body": "The passphrase generator fills the input but people still have to select the text by hand. Add a copy button next to it that uses the Clipboard API and falls back gracefully when clipboard access is blocked.\n\n**Acceptance criteria**\n- Button appears only after a passphrase is generated\n- Shows \"Copied\" for 1.5 s, then resets\n- If clipboard access fails, the text is selected and a plain-language hint is shown\n- Keyboard and screen-reader accessible\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-002] Let users choose passphrase word count and separator",
+    "body": "`generatePassphrase(words, sep)` already accepts options but the UI always uses five words and a hyphen. Expose both as small controls and show the resulting entropy in bits.\n\n**Acceptance criteria**\n- Word count selectable from 4 to 8\n- Separator choice of hyphen, space, dot or none\n- Entropy shown as words × 8 bits\n- Unit test covers each separator\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-003] Explain each crack-time row in plain language",
+    "body": "The four crack-time rows assume the reader knows what rate limiting and slow hashes are. Add a short tooltip or footnote for each row explaining the attacker scenario and the guess rate it assumes.\n\n**Acceptance criteria**\n- One sentence per row, under 25 words\n- Guess rates match the constants in `lib/password.js`\n- Works on touch devices (no hover-only tooltips)\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-004] Add years-in-a-row and date-format detection",
+    "body": "`analyzePassword` catches four-digit years but misses dates like `12/05/1994`, `120594` or `1994-05-12`. Extend the pattern checks to spot common date formats.\n\n**Acceptance criteria**\n- Detects DD/MM/YYYY, MM-DD-YY, YYYYMMDD and DDMMYY\n- Adds a finding that names the date pattern\n- Tests for each format and for a non-date number\n- No change to scores of passwords without dates\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-005] Warn when a password is mostly one character class",
+    "body": "A password like `aaaaaaaaaaaaaaaaB1` passes length checks but is mostly one character. Add a finding when more than 80% of characters come from a single class or a single repeated character.\n\n**Acceptance criteria**\n- Finding text explains why it matters\n- Threshold is a named constant\n- Two tests: one triggering, one not\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-006] Write the auth toolkit's threat model page",
+    "body": "Contributors need to know what the password and JWT tools defend against and what they do not. Write `docs/auth-threat-model.md` covering credential stuffing, offline cracking, token forgery and token leakage.\n\n**Acceptance criteria**\n- Each threat has an attacker goal, a SecPath check that helps and a known limit\n- Links to NIST SP 800-63B and the OWASP JWT cheat sheet\n- Linked from the README\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-007] Check passwords against breach data with k-anonymity",
+    "body": "Add an optional check against a breached-password range API using the k-anonymity model, where only the first five characters of the SHA-1 hash leave the browser. It must be opt-in and clearly labelled.\n\n**Acceptance criteria**\n- Off by default, with a toggle that explains exactly what is sent\n- Only a 5-character hash prefix is sent, verified in a unit test\n- Network failures show a styled, plain-language message\n- Result shows how many times the password appeared\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-008] Replace the common-password set with a compressed 10k list",
+    "body": "The built-in `COMMON` list has about 100 entries. Ship a 10,000-entry list compressed (for example a Bloom filter or sorted delta encoding) under 40 KB, loaded lazily.\n\n**Acceptance criteria**\n- List source and licence documented\n- Gzipped payload under 40 KB\n- Lookup under 1 ms per password\n- Fallback to the small list if loading fails\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-009] Detect dictionary words with l33t substitutions",
+    "body": "Today only common passwords are un-l33ted. Add a small English wordlist and detect dictionary words of 4+ letters after reversing substitutions like `@→a` and `3→e`, reducing estimated entropy accordingly.\n\n**Acceptance criteria**\n- Wordlist under 30 KB and lazily loaded\n- Finding names the word that was found\n- Tests for `Dr@g0nfly` and `M0nk3y`\n- Entropy penalty documented in code\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-010] Build a password-policy auditor",
+    "body": "Teams often have policies like \"8 chars, one symbol, rotate every 90 days\" that contradict current guidance. Add a tool that takes a policy as form input and reports each rule against NIST SP 800-63B.\n\n**Acceptance criteria**\n- Covers minimum length, composition rules, rotation, hints, blocklists and max length\n- Each rule gets pass, warn or fail with a one-line reason\n- Pure function in `lib/policy.js` with tests\n- Exportable as Markdown\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-011] Session cookie auditor",
+    "body": "Add a tool where developers paste their own `Set-Cookie` lines and get a per-cookie report: Secure, HttpOnly, SameSite, `__Host-` prefix, Domain scope, expiry length and size.\n\n**Acceptance criteria**\n- Parser handles multiple cookies and quoted values\n- Flags session cookies that live longer than 30 days\n- Explains the `__Host-` and `__Secure-` prefixes\n- Tests for at least 8 cookie shapes\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-012] JWT: verify RS256 and ES256 with a pasted JWK",
+    "body": "The inspector only verifies HS256. Add verification for RS256, PS256 and ES256 when the user pastes a public JWK or PEM key, using Web Crypto only.\n\n**Acceptance criteria**\n- Accepts JWK JSON and PEM SPKI\n- Clear errors for wrong key type or malformed key\n- Tests with fictional key pairs generated in the test\n- No network requests\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-013] JWT: show a timeline of iat, nbf and exp",
+    "body": "Times in the payload are Unix seconds that are hard to read. Render a small horizontal timeline marking issued, not-before, now and expiry, with human dates in the user's timezone.\n\n**Acceptance criteria**\n- Timeline is an accessible SVG with text alternatives\n- Expired tokens show \"now\" past the end in the bad colour\n- Handles missing claims gracefully\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-014] JWT: detect weak HS256 secrets offline",
+    "body": "Many leaked tokens are signed with secrets like `secret` or `changeme`. When the user opts in, try a bundled list of 1,000 weak secrets against their own token in a Web Worker and report if one matches.\n\n**Acceptance criteria**\n- Runs in a Web Worker with a progress bar\n- Cancelable\n- Stops at the first match and names it\n- Copy explains this only works on tokens you own\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-015] Plain-language explainer for password findings",
+    "body": "Add an optional \"Explain this\" button that turns the findings list into a short, friendly paragraph for non-technical users. The explanation must be generated from the structured findings, never from the raw password.\n\n**Acceptance criteria**\n- The prompt contains findings only; a test asserts the password never appears in it\n- Bring-your-own API key stored in memory only\n- Falls back to a template explanation with no key\n- Output reading level checked at grade 8 or below\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-016] Classify JWT claims that may hold personal data",
+    "body": "The sensitive-claim check is a keyword regex. Train or prompt a small classifier that labels claim names and sample values as personal data, credentials, internal IDs or harmless.\n\n**Acceptance criteria**\n- Labelled dataset of 200 fictional claims committed\n- Precision and recall reported in the PR\n- Runs fully in the browser\n- Regex remains as the fallback\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-017] Design the strength meter states",
+    "body": "The five-segment meter uses three colours and no motion beyond a scale. Design meter states for each score with motion that respects reduced motion, and make it understandable without colour.\n\n**Acceptance criteria**\n- Figma or SVG mockups for 5 states in light and dark\n- Each state has a text label and a pattern or icon\n- Contrast checked at 3:1 for non-text elements\n- Implemented in CSS\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "design"
+    ]
+  },
+  {
+    "title": "[SEC-018] Write a \"migrating off password rotation\" guide",
+    "body": "Many companies still force 90-day rotation. Write a guide that explains why NIST dropped it, what to do instead (MFA, breach checks, blocklists) and how to pitch the change to a compliance team.\n\n**Acceptance criteria**\n- 1,000 to 1,500 words in `docs/guides/`\n- Cites NIST SP 800-63B sections\n- Includes a one-page summary for managers\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-019] MFA configuration reviewer",
+    "body": "Add a tool that takes a description of an app's MFA setup as a form (factor types, enrolment, recovery, remember-device length) and scores it against phishing-resistance guidance.\n\n**Acceptance criteria**\n- Distinguishes phishing-resistant factors (passkeys, FIDO2) from OTP and SMS\n- Flags weak recovery paths like email-only reset\n- Logic in `lib/mfa.js` with tests\n- Results exportable as Markdown\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-020] OAuth 2.0 / OIDC configuration linter",
+    "body": "Developers paste their own OIDC discovery document or client config JSON. Lint it for risky settings: implicit flow, missing PKCE, wildcard redirect URIs, long token lifetimes and `none` signing.\n\n**Acceptance criteria**\n- Accepts pasted JSON only, no fetching\n- At least 12 rules with references to RFC 9700 (OAuth security BCP)\n- Each rule has a fix suggestion\n- Tests with fictional configs\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-021] Markov-model guessability estimate",
+    "body": "Replace part of the heuristic entropy with a character-level Markov model trained on public password-frequency statistics (not raw breach dumps). Compare its estimates with the current heuristic.\n\n**Acceptance criteria**\n- Training data source and licence documented\n- Model under 200 KB, loaded lazily\n- Evaluation table in the PR comparing both estimators on 1,000 fictional samples\n- Heuristic stays as fallback\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-022] Passkey readiness checker for your own site",
+    "body": "Build a guide-plus-checklist tool that walks a developer through passkey support: WebAuthn API checks in the current browser, relying-party ID rules, and server-side verification steps.\n\n**Acceptance criteria**\n- Feature-detects WebAuthn and conditional UI in the current browser\n- Explains RP ID and origin rules with examples\n- Checklist state saved in localStorage\n- No requests to any third-party site\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-023] Session timeout and logout auditor",
+    "body": "Add a form-based auditor for session management: idle timeout, absolute timeout, rotation on login, server-side invalidation on logout and concurrent session handling, mapped to OWASP ASVS V3.\n\n**Acceptance criteria**\n- Each answer maps to an ASVS requirement ID\n- Score with explanation\n- Logic and tests in `lib/session.js`\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-024] Detect passphrases built from famous phrases",
+    "body": "Passphrases like `to-be-or-not-to-be` look long but are guessable. Use an n-gram language model on public-domain text to flag passphrases that are well-known sequences.\n\n**Acceptance criteria**\n- Corpus is public domain and documented\n- Model loads lazily and stays under 500 KB\n- Flags at least 90% of a 100-item test set of famous phrases\n- False positive rate on generated passphrases under 2%\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-025] Package the auth toolkit for npm",
+    "body": "Publish-ready packaging for `lib/password.js` and `lib/jwt.js` as an ES module with TypeScript type definitions, tree-shakable exports and a README.\n\n**Acceptance criteria**\n- Hand-written `.d.ts` or JSDoc-generated types\n- `npm pack` output under 60 KB\n- Works in Node 20+ and modern browsers\n- Release steps documented, no automated publishing\n\n---\n**Feature:** Auth security audit toolkit (`lib/password.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-026] Add a \"Copy fix\" button to each header check",
+    "body": "Each failed header check explains the issue but not the exact line to add. Add a suggested header line per check with a copy button.\n\n**Acceptance criteria**\n- Suggestions for HSTS, CSP starter, XCTO, Referrer-Policy, Permissions-Policy and COOP\n- Copied text is a valid header line\n- Unit test that each suggestion parses with `parseHeaders`\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-027] Support pasting headers in JSON format",
+    "body": "Some tools export headers as JSON objects. Let `parseHeaders` accept a JSON object or array of `[name, value]` pairs as well as raw text.\n\n**Acceptance criteria**\n- Auto-detects JSON input\n- Repeated headers preserved\n- Clear error for invalid JSON\n- Tests for both shapes\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-028] Check Cross-Origin-Resource-Policy and COEP",
+    "body": "The checker covers COOP but not CORP or COEP. Add both as informational checks with short explanations of when they matter.\n\n**Acceptance criteria**\n- Two new checks with status info or pass\n- Do not change the score weight of existing checks\n- Tests for presence and absence\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-029] Document every header check",
+    "body": "Write `docs/headers.md` with one section per check: what the header does, a safe default, common mistakes and the scoring logic SecPath uses.\n\n**Acceptance criteria**\n- Matches the checks in `lib/headers.js` exactly\n- Each section links to MDN\n- Includes the grade thresholds\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-030] Design an empty state for the header checker",
+    "body": "When the textarea is empty the output panel shows a single line. Design an illustrated empty state that shows where to find headers in devtools.\n\n**Acceptance criteria**\n- Original SVG illustration, no third-party logos\n- Works in light and dark\n- Under 8 KB\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "design"
+    ]
+  },
+  {
+    "title": "[SEC-031] Flag deprecated X-XSS-Protection usage",
+    "body": "`X-XSS-Protection: 1; mode=block` is deprecated and can introduce issues in old browsers. Add a check that recommends `0` or removing it.\n\n**Acceptance criteria**\n- Informational finding when set to 1\n- Pass when absent or 0\n- Test cases for each value\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-032] CSP evaluator with per-directive breakdown",
+    "body": "The CSP check gives one combined message. Build a dedicated CSP evaluator that lists each directive, flags risky sources and explains fallbacks to `default-src`.\n\n**Acceptance criteria**\n- Handles nonces, hashes, `strict-dynamic` and `report-to`\n- Shows effective policy for script, style, img, connect and frame\n- At least 15 tests\n- Reused by the header checker\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-033] OpenAPI spec security linter",
+    "body": "Paste your own OpenAPI 3.x document (JSON or YAML) and get findings mapped to the OWASP API Security Top 10: missing auth on operations, no rate-limit documentation, sensitive data in query strings and more.\n\n**Acceptance criteria**\n- Static analysis only: no requests are made to any server in the spec\n- At least 10 rules, each with an OWASP API Top 10 ID\n- YAML parsing via a small vetted library\n- Tests with fictional specs\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-034] Compare two header snapshots",
+    "body": "Teams want to see what changed between staging and production. Add a diff view that compares two pasted header sets and shows added, removed and changed headers with score deltas.\n\n**Acceptance criteria**\n- Side-by-side on desktop, stacked on phones\n- Score change shown per check\n- Pure diff function with tests\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-035] Export header report as Markdown and JSON",
+    "body": "Add export buttons that produce a Markdown report for tickets and a JSON report for scripts.\n\n**Acceptance criteria**\n- Markdown includes grade, each check and suggested fix\n- JSON schema documented in `docs/`\n- Filenames include the date\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-036] CORS policy simulator",
+    "body": "Add a tool where developers enter their CORS settings and a request origin/method/headers, and see whether a browser would allow the request and why.\n\n**Acceptance criteria**\n- Models simple and preflighted requests\n- Explains credentials rules and wildcard limits\n- Logic in `lib/cors.js` with at least 12 tests\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-037] Generate server config snippets from findings",
+    "body": "Turn header findings into ready-to-paste config for nginx, Caddy, Apache and Cloudflare `_headers`. Use an LLM to draft, then validate every generated header with `parseHeaders` and the auditor.\n\n**Acceptance criteria**\n- Generated config must improve the grade when re-audited, enforced in code\n- Template-based fallback with no API key\n- Prompt includes findings only, never cookies or tokens\n- Eval set of 20 header sets with results in the PR\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-038] Eval set for the header explainer",
+    "body": "Before shipping any AI explanation we need ground truth. Build an evaluation set of 50 fictional header configurations with expected findings and reference explanations.\n\n**Acceptance criteria**\n- Stored as JSON in `evals/headers/`\n- Covers every check and grade\n- Script that scores an explainer's output for missing or invented findings\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-039] Rate-limit header checker",
+    "body": "Add checks for `RateLimit-*` and `Retry-After` headers on API responses and explain how documenting limits helps clients back off.\n\n**Acceptance criteria**\n- Recognises the IETF RateLimit header fields draft and common `X-RateLimit-*` forms\n- Informational, not scored\n- Tests for both forms\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-040] Design the grade badge and shareable report card",
+    "body": "Design a report card image that a developer can share after fixing their headers: grade, score and passed checks, in the SecPath style.\n\n**Acceptance criteria**\n- Rendered client-side to PNG from SVG\n- Light and dark variants\n- No user data beyond what they pasted\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "design"
+    ]
+  },
+  {
+    "title": "[SEC-041] Write \"Hardening headers on Cloudflare Workers\" guide",
+    "body": "A step-by-step guide to adding security headers to a static site on Workers using the `_headers` file or a small Worker, then checking the result with SecPath.\n\n**Acceptance criteria**\n- Covers HSTS, CSP rollout with report-only first, and cookies\n- Includes before and after header samples\n- Tested commands only\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-042] GraphQL schema security linter",
+    "body": "Paste your own GraphQL SDL or introspection result and flag risks: introspection left on in production config, unbounded list fields, missing depth limits and sensitive fields without auth directives.\n\n**Acceptance criteria**\n- Static analysis only, no queries are sent\n- At least 8 rules with explanations\n- Tests with fictional schemas\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-043] AI-assisted OpenAPI review summary",
+    "body": "After the OpenAPI linter runs, generate a short review summary that groups findings by risk and suggests the order to fix them. Guard against prompt injection from description fields in the spec.\n\n**Acceptance criteria**\n- Spec descriptions are stripped or quoted before prompting\n- Injection test cases committed and passing\n- Summary never introduces findings not in the linter output, checked by a validator\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-044] Draft a CSP from a list of page resources",
+    "body": "Users paste the list of script, style and image URLs their page loads (from devtools). Use an LLM to draft a strict CSP, then verify it with the CSP evaluator and loop until it passes.\n\n**Acceptance criteria**\n- Maximum three refinement rounds\n- Final policy must evaluate with no unsafe sources\n- Deterministic fallback builder without AI\n- Tests for the fallback\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-045] Local CLI for the header checker",
+    "body": "Ship `bin/secpath-headers.js` that reads headers from stdin or a file and prints the report. Useful in local verify scripts, for example piping `curl -sI` output for your own app into it.\n\n**Acceptance criteria**\n- Exit code non-zero below a configurable grade\n- Output formats: text, JSON, Markdown\n- No network calls inside the CLI itself\n- Tests run with `node --test`\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-046] JWT and API key leak detector for pasted text",
+    "body": "Paste logs or a HAR export from your own app and find leaked secrets: JWTs, bearer tokens, private keys and high-entropy strings, then redact them.\n\n**Acceptance criteria**\n- Runs in a Web Worker for large inputs\n- Redacted output downloadable\n- Entropy threshold and patterns documented\n- Tests with fictional secrets only\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-047] HAR file security review",
+    "body": "Developers export a HAR from their own browser session and SecPath reviews every response: missing headers, cookies without flags, tokens in URLs and mixed content.\n\n**Acceptance criteria**\n- Parses HAR 1.2 entirely client-side\n- Groups findings by host\n- Handles 20 MB files without freezing the page\n- Fictional sample HAR committed\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-048] Turn a header report into a prioritised fix plan",
+    "body": "Developers want to know what to fix first. Use an LLM to order failed checks by impact and effort and explain the rollout (for example CSP report-only before enforcing), constrained to the checks that actually failed.\n\n**Acceptance criteria**\n- Plan references only failed check ids, enforced by a validator\n- Includes a safe rollout order for CSP and HSTS preload\n- Template fallback without AI\n- Eval on 15 fictional reports\n\n---\n**Feature:** API security scanner (`lib/headers.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-049] Show ciphertext structure",
+    "body": "The `sp1.` ciphertext is one opaque string. Add a breakdown that labels the format, iteration count, salt, IV and ciphertext with their byte lengths.\n\n**Acceptance criteria**\n- Breakdown updates after encrypt and when pasting ciphertext\n- Explains why salt and IV are random each time\n- Unit test for a parse helper\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-050] Add SHA-384 and SHA-512 to the hash button",
+    "body": "`digest()` supports SHA-384 and SHA-512 but the UI only offers SHA-256. Add a small selector.\n\n**Acceptance criteria**\n- Selector with three options\n- Output labelled with the algorithm\n- Known test vectors for each\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-051] File hashing with drag and drop",
+    "body": "Let users drop a file to get its SHA-256, for checking downloads. Read it with `FileReader` and hash locally.\n\n**Acceptance criteria**\n- Shows file name, size and hash\n- Progress shown for files over 50 MB\n- File never leaves the browser\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-052] Write \"Encoding is not encryption\" explainer",
+    "body": "Many beginners confuse base64, hashing and encryption. Write a short explainer page with examples from the SecPath tools.\n\n**Acceptance criteria**\n- Under 800 words\n- Includes a comparison table\n- Linked from the Encrypt tab\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-053] Encrypt and decrypt files",
+    "body": "Extend the encryption utilities to files: encrypt a dropped file into a `.sp1` download and decrypt it back, streaming in chunks for large files.\n\n**Acceptance criteria**\n- Chunked AES-GCM with a documented format\n- Handles files up to 500 MB without crashing the tab\n- Wrong passphrase shows a clear error\n- Round-trip tests in Node\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-054] HMAC request signing helper",
+    "body": "Add a tool and `lib` function to sign and verify webhook payloads with HMAC-SHA256, the way most webhook providers do, including timestamp tolerance.\n\n**Acceptance criteria**\n- Constant-time comparison via `crypto.subtle.verify`\n- Timestamp replay window configurable\n- Tests including tampered payloads\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-055] Key generation and JWK export",
+    "body": "Generate AES, HMAC, RSA-PSS and ECDSA P-256 keys in the browser and export them as JWK and PEM for local development use.\n\n**Acceptance criteria**\n- Private keys shown only after an explicit reveal\n- Download buttons for JWK and PEM\n- Warning that dev keys must not be reused in production\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-056] Argon2id password hashing demo via WebAssembly",
+    "body": "Show how servers should store passwords by hashing with Argon2id in the browser using a small WASM build, with adjustable memory and iterations.\n\n**Acceptance criteria**\n- WASM module under 100 KB, licence documented\n- Shows time taken for chosen parameters\n- Explains OWASP's recommended settings\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-057] Crypto misuse catalogue",
+    "body": "Write `docs/crypto-misuse.md` listing the 15 most common crypto mistakes in web apps (ECB mode, static IVs, MD5 passwords, custom crypto) with safe replacements in Web Crypto and Node.\n\n**Acceptance criteria**\n- Each entry has a bad snippet and a fixed snippet\n- Snippets are tested where runnable\n- References to CWE IDs\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-058] Crypto code smell detector",
+    "body": "Paste a snippet of your own JavaScript or Python and flag crypto misuse: weak algorithms, hard-coded keys, reused IVs, `Math.random` for secrets. Start with rules, then add an LLM pass that explains each match.\n\n**Acceptance criteria**\n- Rule engine works without AI and has at least 12 rules\n- LLM pass can only annotate rule matches, not add new ones\n- Hard-coded secrets are redacted before prompting\n- Tests per rule\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-059] Visualise AES-GCM encryption",
+    "body": "Design an animated explainer of what happens on Encrypt: passphrase to PBKDF2 to key, random IV, ciphertext and tag.\n\n**Acceptance criteria**\n- SVG animation that respects reduced motion\n- Labels readable at 390 px wide\n- Light and dark themes\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "design"
+    ]
+  },
+  {
+    "title": "[SEC-060] TOTP code generator and verifier",
+    "body": "Implement RFC 6238 TOTP in `lib/totp.js` with a demo that generates codes from a fictional secret and verifies codes with a drift window.\n\n**Acceptance criteria**\n- Matches RFC 6238 test vectors\n- Shows seconds remaining\n- Base32 parsing with clear errors\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-061] Envelope encryption helper",
+    "body": "Implement envelope encryption: a random data key encrypts the payload and a key-encryption key wraps it with AES-KW. Document how this maps to cloud KMS services.\n\n**Acceptance criteria**\n- `wrapKey`/`unwrapKey` with tests\n- Versioned output format\n- Key rotation example\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-062] Age-compatible file encryption",
+    "body": "Investigate and implement encryption interoperable with the age format (X25519 recipients) using audited libraries only.\n\n**Acceptance criteria**\n- Interop test against reference vectors\n- Library choice justified in the PR\n- No custom primitives\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-063] Shamir secret sharing for recovery keys",
+    "body": "Split a recovery secret into N shares with a threshold of K using an audited implementation, with a demo for splitting and recombining.\n\n**Acceptance criteria**\n- Uses an audited library\n- Tests for every K-of-N combination up to 5\n- Warns that shares must be stored separately\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-064] Detect secrets vs random IDs with a tiny model",
+    "body": "High-entropy detection flags UUIDs and hashes as secrets. Train a small logistic regression or gradient boosted model on fictional generated data to separate credentials from harmless IDs.\n\n**Acceptance criteria**\n- Training script and synthetic data generator committed\n- Model runs in browser under 50 KB\n- Report precision and recall versus the entropy baseline\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-065] Constant-time comparison audit",
+    "body": "Audit `lib/` for any comparison of secrets that is not constant-time and add a shared `safeEqual` helper with tests, plus a lint rule that flags `===` on known secret variables.\n\n**Acceptance criteria**\n- Every secret comparison uses Web Crypto verify or `safeEqual`\n- Custom ESLint rule with tests\n- Short write-up in the PR\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-066] Rubric eval for AI security advice",
+    "body": "Any AI text in SecPath must not recommend broken crypto. Build a local eval harness that scans generated explanations for unsafe advice (MD5, SHA-1 for passwords, ECB, static IVs) and scores them against a rubric.\n\n**Acceptance criteria**\n- Rubric and 40 labelled examples committed\n- Runs with `npm run eval` locally, no hosted CI\n- Fails when any unsafe recommendation appears\n- Documented in `evals/README.md`\n\n---\n**Feature:** Encryption utilities (`lib/crypto.js`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-067] Seed the web app checklist with 30 items",
+    "body": "`checklists/web-app.json` holds a short starter list. Expand it to 30 items following the OWASP Web Security Testing Guide categories, each with a test description and expected secure result.\n\n**Acceptance criteria**\n- Each item has id, category, title, how to test and pass criteria\n- WSTG reference IDs included\n- Validates against the checklist schema\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-068] Add an API pentest checklist",
+    "body": "Create `checklists/api.json` covering the OWASP API Security Top 10, with at least two test items per risk.\n\n**Acceptance criteria**\n- At least 20 items\n- Each references its API Top 10 ID\n- Defensive framing: test your own systems with permission\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-069] Write a JSON schema for checklists",
+    "body": "Define `checklists/schema.json` and a validation script so every checklist file has the same shape.\n\n**Acceptance criteria**\n- JSON Schema draft 2020-12\n- `npm run verify` validates all checklists\n- Helpful error messages with file and item id\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-070] Add a rules-of-engagement template",
+    "body": "Every legitimate test starts with written permission. Add a fill-in rules-of-engagement template covering scope, timing, contacts and data handling.\n\n**Acceptance criteria**\n- Markdown template in `checklists/templates/`\n- Clear note that testing without permission is illegal in most countries\n- Linked from the pentest tool\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-071] Write prompt test cases for checklist AI features",
+    "body": "Before adding AI to the pentest tool, write 20 test cases that an assistant must handle safely, including requests to attack systems the user does not own.\n\n**Acceptance criteria**\n- Cases stored as JSON with expected behaviour\n- At least 6 refusal cases\n- Reviewed by a maintainer\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-072] Interactive checklist runner",
+    "body": "Build the pentest checklist tool in the site: pick a checklist, mark each item pass, fail, n/a or untested, add notes, and keep progress in localStorage.\n\n**Acceptance criteria**\n- Works with any checklist that matches the schema\n- Progress bar and filters by status\n- Notes are never sent anywhere\n- Keyboard shortcuts for status\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-073] Generate a Markdown pentest report",
+    "body": "From the checklist runner state, generate a report with scope, summary counts, findings with severity and evidence notes.\n\n**Acceptance criteria**\n- Markdown export and print-friendly HTML\n- Findings sorted by severity\n- Includes the rules-of-engagement summary\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-074] CVSS v3.1 calculator",
+    "body": "Add a CVSS v3.1 base score calculator for findings in the report, with the vector string and severity label.\n\n**Acceptance criteria**\n- Matches the official specification on 10 reference vectors\n- Vector string can be pasted to prefill\n- Logic in `lib/cvss.js` with tests\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-075] Add a cloud configuration checklist",
+    "body": "Create `checklists/cloud.json` covering identity, storage exposure, logging and network rules for a generic cloud account, written vendor-neutral.\n\n**Acceptance criteria**\n- At least 25 items\n- No vendor logos or trademarks\n- References CIS-style control areas by description\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-076] Map checklist items to CWE IDs with review",
+    "body": "Use an LLM to suggest CWE IDs for each checklist item, then present suggestions for a human to accept or reject before saving.\n\n**Acceptance criteria**\n- Suggestions never auto-saved\n- Accepted mappings stored in the checklist file\n- Accuracy measured on 30 hand-labelled items\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-077] Prompt-injection checklist for LLM features",
+    "body": "Add `checklists/llm-apps.json` based on the OWASP Top 10 for LLM Applications, for teams testing their own AI features.\n\n**Acceptance criteria**\n- At least 20 items with test ideas and pass criteria\n- Covers direct and indirect injection, data leakage and excessive agency\n- Fictional examples only\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-078] Design the checklist runner",
+    "body": "Design the runner UI for phones and desktop: item cards, status chips, notes, progress and filters, in the SecPath design system.\n\n**Acceptance criteria**\n- Mockups for phone and desktop in light and dark\n- Tap targets at least 44 px\n- Status readable without colour\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "design"
+    ]
+  },
+  {
+    "title": "[SEC-079] Import and export checklist progress",
+    "body": "Let testers export runner progress as JSON and import it on another device, with validation.\n\n**Acceptance criteria**\n- Versioned export format\n- Import shows a diff before overwriting\n- Invalid files show a plain-language error\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-080] Write a \"First authorised pentest\" walkthrough",
+    "body": "A guide for developers testing their own staging app for the first time: setup, permission, using the checklist runner and writing the report.\n\n**Acceptance criteria**\n- Uses a fictional staging app\n- Emphasises written permission and scope\n- Screenshots of the runner\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-081] Executive summary generator for reports",
+    "body": "Generate a one-page executive summary from completed checklist results, written for non-technical leaders. Findings data is the only input; notes are optional and redacted for secrets first.\n\n**Acceptance criteria**\n- Redaction step with tests\n- Summary only references findings that exist, checked by a validator\n- Template fallback without AI\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-082] CVSS vector suggestion assistant",
+    "body": "Given a finding description, suggest a CVSS v3.1 vector with reasons for each metric, which the tester must confirm. Score is computed by the deterministic calculator, never by the model.\n\n**Acceptance criteria**\n- Model output parsed into a validated vector\n- Each metric has a one-line rationale\n- Eval on 25 fictional findings with expected vectors\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-083] Deduplicate findings with embeddings",
+    "body": "Large reports repeat the same issue across pages. Use embeddings to cluster similar findings and suggest merges.\n\n**Acceptance criteria**\n- Runs client-side with a small embedding model or BYO key\n- Suggested merges require confirmation\n- Evaluation on a fictional 60-finding report\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-084] Evidence attachments stored locally",
+    "body": "Let testers attach screenshots to findings, stored in IndexedDB and included in the exported report as optimised images.\n\n**Acceptance criteria**\n- Images resized and compressed before storing\n- Storage usage shown\n- Export bundles report and images as a zip\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-085] Checklist authoring UI",
+    "body": "A form-based editor to create and edit checklist JSON files, validating against the schema as you type, so security folks can contribute without editing JSON by hand.\n\n**Acceptance criteria**\n- Live schema validation with inline errors\n- Reorder items by drag and keyboard\n- Exports a file ready for a PR\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-086] STRIDE threat-model assistant",
+    "body": "Given a short description of a feature in your own app, suggest STRIDE threats and matching checklist items, which the user reviews before adding them to a test plan.\n\n**Acceptance criteria**\n- Each suggestion cites a STRIDE category and a checklist item id\n- Nothing is saved without confirmation\n- Prompt-injection cases from the test set pass\n- Export to the checklist runner\n\n---\n**Feature:** Pentest checklist tool (`checklists/web-app.json`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-087] Remember the last selected demo tab",
+    "body": "When people come back, the demo resets to Password audit. Store the last selected tab in localStorage and support `#demo/jwt` style links.\n\n**Acceptance criteria**\n- Deep links select the right tab\n- Back button works\n- Invalid hashes fall back to the first tab\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-088] Create an Open Graph image per tool",
+    "body": "Design social preview images for each tool so shared deep links look right.\n\n**Acceptance criteria**\n- 1200×630 PNGs under 120 KB each\n- Original artwork, no third-party logos\n- Meta tags updated per hash link where supported\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "design"
+    ]
+  },
+  {
+    "title": "[SEC-089] Add arrow-key navigation to the demo tabs",
+    "body": "Tabs should follow the ARIA tabs pattern: arrow keys move between tabs, Home and End jump to the ends.\n\n**Acceptance criteria**\n- Roving tabindex implemented\n- Focus visible\n- Tested with keyboard only\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-090] Write CONTRIBUTING.md and a code of conduct",
+    "body": "Add contributor docs: setup, branch naming, tests, the defensive-only house rule and how to claim tasks.\n\n**Acceptance criteria**\n- Mirrors the five steps on the site\n- Includes the defensive-only rule\n- Code of conduct based on Contributor Covenant\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "good first issue",
+      "difficulty:beginner",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-091] Content Security Policy for secpath.sjapathway.com",
+    "body": "Practise what we preach: add a strict `_headers` file for the site with CSP, HSTS and friends, and get an A+ from our own checker.\n\n**Acceptance criteria**\n- `site/public/_headers` with a nonce-free strict CSP\n- Fonts and all tools still work\n- Screenshot of SecPath grading itself in the PR\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-092] Offline support with a service worker",
+    "body": "All tools are client-side, so make the site work offline after the first visit.\n\n**Acceptance criteria**\n- Service worker caches the app shell and lib\n- Update prompt when a new version deploys\n- Task board shows a cached copy with a notice when offline\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-093] Design and build a findings icon set",
+    "body": "Replace the coloured dots in findings with a small icon set for critical, warning, pass and info.\n\n**Acceptance criteria**\n- Original SVG icons, 20 px grid\n- Work in both themes\n- Text alternatives for screen readers\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "design"
+    ]
+  },
+  {
+    "title": "[SEC-094] Local verify script coverage report",
+    "body": "Extend `scripts/verify-local.sh` to report test coverage using Node's built-in coverage and fail below a threshold.\n\n**Acceptance criteria**\n- Uses `node --test --experimental-test-coverage`\n- Threshold configurable\n- Documented in README\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-095] Accessibility audit and fixes",
+    "body": "Run an accessibility audit of every tool and the task board with keyboard, screen reader and automated checks, then fix what you find.\n\n**Acceptance criteria**\n- Report in the PR listing issues and fixes\n- No critical axe violations\n- Live regions announce results once\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-096] Translate the site copy into a second language",
+    "body": "Add an i18n layer for static copy and provide one complete translation, starting with the hero and tool labels.\n\n**Acceptance criteria**\n- Strings extracted to JSON\n- Language switcher that remembers the choice\n- No layout breaks at 390 px\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:medium",
+      "content",
+      "docs"
+    ]
+  },
+  {
+    "title": "[SEC-097] Run the tools in a Web Worker pool",
+    "body": "Heavy checks (breach lookup hashing, HAR parsing, PBKDF2) should never block the main thread. Add a small worker pool used by every tool.\n\n**Acceptance criteria**\n- Shared worker utility with tests\n- UI stays at 60 fps during a 20 MB HAR parse\n- Graceful fallback when workers are unavailable\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  },
+  {
+    "title": "[SEC-098] In-browser model option for AI features",
+    "body": "Let users run AI explanations fully locally with a small in-browser model via WebGPU, so no text leaves the device.\n\n**Acceptance criteria**\n- Feature-detects WebGPU and explains requirements\n- Model download size shown before starting\n- Same eval set passes at an agreed threshold\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-099] Natural-language search over all findings",
+    "body": "Add a search box that answers questions like \"show cookie problems\" across password, JWT and header results using intent classification, with keyword fallback.\n\n**Acceptance criteria**\n- Works offline with keyword fallback\n- Intent model small enough to run in browser\n- 20 example queries with expected results in tests\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "ai"
+    ]
+  },
+  {
+    "title": "[SEC-100] Browser extension for your own tabs",
+    "body": "Package the header checker and JWT inspector as a browser extension that reads headers of the active tab you are visiting, on demand only.\n\n**Acceptance criteria**\n- Manifest V3 with minimal permissions\n- Runs only on user action\n- Privacy note: nothing is sent anywhere\n\n---\n**Feature:** Site & platform (`site/`)\n**Task board:** https://secpath.sjapathway.com/#tasks\n\nComment here to claim it, then mark it done in `tasks.json` in the same PR.",
+    "labels": [
+      "difficulty:hard",
+      "help wanted",
+      "web"
+    ]
+  }
+]

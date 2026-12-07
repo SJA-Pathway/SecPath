@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecPath · Open-source defensive security tooling · SJA Pathway</title>
+  <meta name="description" content="Free, open-source defensive security tooling: password auditing, JWT inspection, security-header checks and Web Crypto encryption. Runs in your browser, then pick a task to contribute.">
+  <meta property="og:title" content="SecPath by SJA Pathway: open-source defensive security tooling">
+  <meta property="og:description" content="Password auditor, JWT inspector, security-headers checker and AES-GCM encryption, all client-side. Try it live, then help build it.">
+  <meta property="og:url" content="https://secpath.sjapathway.com">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://secpath.sjapathway.com/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13120f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("sja-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="SecPath by SJA Pathway, home">
+        <span class="logo-chip"><img src="/sja-pathway-logo.png" alt="SJA Pathway" width="480" height="394"></span>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <span class="brand-name">SecPath</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#demo">Try it</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#start">Contribute</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn dark hide-sm" href="https://github.com/SJA-Pathway/SecPath" rel="noopener">GitHub</a>
+        <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme">
+          <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero sky">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="pill reveal"><span class="dot" aria-hidden="true"></span>Free · open source · Security engineering track</p>
+          <h1 class="display reveal">Security tooling that <em>defends first.</em></h1>
+          <p class="lede reveal">A password auditor, JWT inspector, security-headers checker and encryption toolkit, built in the open by the community. Every tool runs in your browser, so nothing you paste ever leaves your machine. Try them, then pick a task and harden them further.</p>
+          <div class="cta reveal">
+            <a class="btn primary big" href="#tasks">Pick a task <span aria-hidden="true">→</span></a>
+            <a class="btn big" href="#demo">Try the live demo</a>
+          </div>
+          <dl class="stats reveal" id="stats" aria-live="polite">
+            <div><dt>Open tasks</dt><dd class="sk-num"></dd></div><div><dt>Good first issues</dt><dd class="sk-num"></dd></div><div><dt>AI tasks</dt><dd class="sk-num"></dd></div>
+          </dl>
+        </div>
+        <div class="net-wrap" aria-hidden="true">
+          <canvas id="vault"></canvas>
+          <span class="node-label" style="--x:2%;--y:12%">Password audit</span>
+          <span class="node-label" style="--x:60%;--y:5%">JWT inspector</span>
+          <span class="node-label" style="--x:0%;--y:82%">Header check</span>
+          <span class="node-label" style="--x:62%;--y:88%">AES-256-GCM</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="band">
+      <div class="wrap">
+        <p class="kicker reveal">What's inside</p>
+        <h2 class="display reveal">Four defensive toolkits, one shared library.</h2>
+        <p class="sub reveal">The logic lives in <code>lib/</code> as plain ES modules with tests, and this site imports the same files. The progress bars fill as tasks ship from the board.</p>
+        <div class="features" id="features-grid">
+          <div class="feature sk" aria-hidden="true"></div><div class="feature sk" aria-hidden="true"></div><div class="feature sk" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="band tinted">
+      <div class="topo" aria-hidden="true"></div>
+      <div class="wrap rel">
+        <p class="kicker reveal">Try it live</p>
+        <h2 class="display reveal">Runs in your browser. Nothing is sent.</h2>
+        <p class="sub reveal">Every sample below is fictional. Paste data from your own apps only; SecPath never sends a request to any site, so it can't be pointed at someone else's.</p>
+
+        <div class="tabs reveal" role="tablist" aria-label="Demo tool">
+          <button role="tab" id="tab-pw" aria-controls="panel-pw" aria-selected="true" data-tool="pw">Password audit</button>
+          <button role="tab" id="tab-jwt" aria-controls="panel-jwt" aria-selected="false" data-tool="jwt">JWT inspector</button>
+          <button role="tab" id="tab-hdr" aria-controls="panel-hdr" aria-selected="false" data-tool="hdr">Header check</button>
+          <button role="tab" id="tab-enc" aria-controls="panel-enc" aria-selected="false" data-tool="enc">Encrypt &amp; hash</button>
+        </div>
+
+        <div class="panel demo reveal" id="panel-pw" role="tabpanel" aria-labelledby="tab-pw">
+          <div class="inputs card">
+            <label>Password or passphrase
+              <span class="input-row">
+                <input id="pw" type="password" autocomplete="off" spellcheck="false" value="Summer2024!">
+                <button class="btn ghost" type="button" id="pw-show" aria-pressed="false">Show</button>
+              </span>
+            </label>
+            <label>Words about you or the site <small class="hint">Comma separated, e.g. a name or company</small>
+              <input id="pw-user" autocomplete="off" value="larkspur, Alex">
+            </label>
+            <div class="row">
+              <button class="btn primary" type="button" id="pw-gen">Generate a passphrase</button>
+              <button class="btn ghost" type="button" data-pw="P@ssw0rd">Try "P@ssw0rd"</button>
+              <button class="btn ghost" type="button" data-pw="qwerty-Alex-1990">Try a pattern</button>
+            </div>
+            <p class="fine">Checked against length, variety, keyboard runs, years, a common-password list and NIST SP 800-63B rules.</p>
+          </div>
+          <div class="output card" id="pw-out" aria-live="polite"><div class="skeleton-block" aria-hidden="true"><span></span><span></span><span></span></div></div>
+        </div>
+
+        <div class="panel demo" id="panel-jwt" role="tabpanel" aria-labelledby="tab-jwt" hidden>
+          <div class="inputs card">
+            <label>JSON Web Token
+              <textarea id="jwt" rows="7" spellcheck="false"></textarea>
+            </label>
+            <label>HS256 secret <small class="hint">Optional, to verify the signature locally</small>
+              <input id="jwt-secret" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="row">
+              <button class="btn primary" type="button" id="jwt-run">Inspect</button>
+              <button class="btn ghost" type="button" id="jwt-good">Healthy sample</button>
+              <button class="btn ghost" type="button" id="jwt-bad">Risky sample</button>
+            </div>
+          </div>
+          <div class="output card" id="jwt-out" aria-live="polite"><div class="skeleton-block" aria-hidden="true"><span></span><span></span><span></span></div></div>
+        </div>
+
+        <div class="panel demo" id="panel-hdr" role="tabpanel" aria-labelledby="tab-hdr" hidden>
+          <div class="inputs card">
+            <label>Response headers from your own app
+              <textarea id="hdr" rows="13" spellcheck="false"></textarea>
+            </label>
+            <div class="row">
+              <button class="btn primary" type="button" id="hdr-run">Check headers</button>
+              <button class="btn ghost" type="button" id="hdr-weak">Weak sample</button>
+              <button class="btn ghost" type="button" id="hdr-strong">Hardened sample</button>
+            </div>
+            <p class="fine">Get them with <code>curl -sI https://your-app.example</code> or the Network tab in devtools.</p>
+          </div>
+          <div class="output card" id="hdr-out" aria-live="polite"><div class="skeleton-block" aria-hidden="true"><span></span><span></span><span></span></div></div>
+        </div>
+
+        <div class="panel demo" id="panel-enc" role="tabpanel" aria-labelledby="tab-enc" hidden>
+          <div class="inputs card">
+            <label>Text
+              <textarea id="enc-text" rows="6" spellcheck="false">Staging database moves to the new region on Friday at 18:00 UTC.</textarea>
+            </label>
+            <label>Passphrase
+              <input id="enc-pass" type="text" autocomplete="off" spellcheck="false" value="lantern-orbit-velvet-canyon">
+            </label>
+            <div class="row">
+              <button class="btn primary" type="button" id="enc-go">Encrypt</button>
+              <button class="btn" type="button" id="dec-go">Decrypt</button>
+              <button class="btn ghost" type="button" id="hash-go">SHA-256</button>
+              <button class="btn ghost" type="button" id="tok-go">Random token</button>
+            </div>
+            <p class="fine">AES-256-GCM with a key stretched by PBKDF2-SHA256 (600,000 rounds), using only the browser's Web Crypto API.</p>
+          </div>
+          <div class="output card" id="enc-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasks" class="band">
+      <div class="wrap">
+        <p class="kicker reveal">Task board</p>
+        <h2 class="display reveal">Pick something to build.</h2>
+        <p class="sub reveal">Claiming a task opens a pre-filled GitHub issue so nobody duplicates your work. The board is rendered from <a href="https://github.com/SJA-Pathway/SecPath/blob/main/tasks.json"><code>tasks.json</code></a>, so mark your task done in the same PR.</p>
+        <div class="track-tabs" role="tablist" aria-label="Track">
+          <button role="tab" aria-selected="true" data-track="">All</button>
+          <button role="tab" aria-selected="false" data-track="ai">AI</button>
+          <button role="tab" aria-selected="false" data-track="web">Web</button>
+          <button role="tab" aria-selected="false" data-track="content">Content</button>
+          <button role="tab" aria-selected="false" data-track="design">Design</button>
+        </div>
+        <div class="filters">
+          <label>Feature <select id="f-feature"><option value="">All</option></select></label>
+          <label>Level
+            <select id="f-level">
+              <option value="">All</option>
+              <option value="good-first-issue">Good first issue</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="f-status">
+              <option value="open">Open</option>
+              <option value="">All</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+        </div>
+        <p class="count-line" id="task-count" aria-live="polite"></p>
+        <ul class="tasks" id="task-list">
+          <li class="task sk" aria-hidden="true"></li><li class="task sk" aria-hidden="true"></li><li class="task sk" aria-hidden="true"></li>
+        </ul>
+        <div class="more-row"><button class="btn" type="button" id="more" hidden>Show more tasks</button></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="challenge reveal">
+          <div>
+            <p class="kicker light">This month's challenge</p>
+            <h2 class="display">50 meaningful commits. <em>Get recognised.</em></h2>
+            <p>Make 50 meaningful commits this month and you'll get a <strong>certificate of appreciation</strong>, plus a feature on SJA Pathway's LinkedIn and website. Meaningful means real work: features, fixes, tests and docs. This is separate from the internship certificate and reference letter that come with the paid internship plans.</p>
+          </div>
+          <div class="counter" aria-hidden="true"><span id="count">0</span><small>commits</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="band">
+      <div class="wrap two">
+        <div>
+          <p class="kicker reveal">Contribute</p>
+          <h2 class="display reveal">Your first PR, in five steps.</h2>
+          <ol class="steps">
+            <li class="reveal"><b>Pick an open task</b> above. Good first issues are a gentle start.</li>
+            <li class="reveal"><b>Claim it on GitHub</b> so others know it's taken.</li>
+            <li class="reveal"><b>Fork and branch</b> as <code>feat/&lt;task-id&gt;-short-name</code>, and open a PR with tests.</li>
+            <li class="reveal"><b>Mark it done</b> in <code>tasks.json</code> in the same PR.</li>
+            <li class="reveal"><b>Tag the maintainer</b> on the PR and say hello on Discord.</li>
+          </ol>
+          <p class="note reveal">Contributing is completely free and open to everyone. This track is aimed at people with 2–3 years of security engineering experience. If you have strong projects, 1 year works too.</p>
+          <p class="note reveal">House rule: SecPath is defensive. Tools work on data you paste from systems you own, client-side. No scanning or probing of third-party targets.</p>
+        </div>
+        <div class="reveal">
+          <h3 class="display small-h">Run it locally</h3>
+          <div class="code">
+            <div class="code-bar"><span></span><span></span><span></span><button type="button" class="copy" data-copy="#local">Copy</button></div>
+<pre id="local"><code>git clone https://github.com/SJA-Pathway/SecPath.git
+cd SecPath
+npm test                 # library tests (Node 20+)
+npm run verify           # tests + task/issue checks
+cd site &amp;&amp; npm install
+npm run dev              # site at localhost:8787</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <p class="kicker reveal">Community</p>
+        <h2 class="display reveal">Stuck? Ask the people building it.</h2>
+        <div class="community">
+          <a class="card link-card reveal" href="https://discord.gg/N2hvaYvQDS" rel="noopener">
+            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1L17.9 21a19.8 19.8 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+            <h3 class="display">Discord</h3><p>100+ members. Questions, pairing and PR help.</p><span class="go">Join the server →</span>
+          </a>
+          <a class="card link-card reveal" href="https://whatsapp.com/channel/0029Vb6wksoL7UVaeAyIRA1N" rel="noopener">
+            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+            <h3 class="display">WhatsApp channel</h3><p>1,000+ followers. New tasks and announcements.</p><span class="go">Follow the channel →</span>
+          </a>
+          <a class="card link-card reveal" href="https://github.com/SJA-Pathway/SecPath" rel="noopener">
+            <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+            <h3 class="display">GitHub</h3><p>The code, the issues and every PR so far.</p><span class="go">Open the repo →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot-wrap">
+    <div class="wrap">
+      <p class="display foot-line">Learn security by building it. <em>In the open.</em></p>
+      <div class="foot">
+        <span>SecPath is an <a href="https://sjapathway.com/open-source">SJA Pathway open-source</a> project · MIT licence · <a href="mailto:info@sjapathway.com">info@sjapathway.com</a></span>
+        <span class="paths">More Paths: <a href="https://webpath.sjapathway.com">Cairn (WebPath)</a> · <a href="https://aipath.sjapathway.com">AIPath</a> · <a href="https://apppath.sjapathway.com">Lifeloop (AppPath)</a> · <a href="https://playpath.sjapathway.com">PlayPath</a> · <a href="https://github.com/SJA-Pathway">All repos</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+  <script src="/js/ui.js" defer></script>
+</body>
+</html>
