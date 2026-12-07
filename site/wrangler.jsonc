@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static assets only: no Worker script. Deploy with `npm run deploy` from site/.
+  "name": "secpath",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "secpath.sjapathway.com", "custom_domain": true }],
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
