@@ -29,3 +29,19 @@ test("parses repeated set-cookie headers", () => {
   const h = parseHeaders("Set-Cookie: a=1\nSet-Cookie: b=2");
   assert.equal(h.get("set-cookie").length, 2);
 });
+
+test("X-XSS-Protection flags 1 as info and passes when absent or 0", () => {
+  const withBlock = auditHeaders(parseHeaders("X-XSS-Protection: 1; mode=block"));
+  const c1 = withBlock.checks.find((c) => c.id === "xxss");
+  assert.equal(c1.status, "info");
+  assert.match(c1.message, /0 or remove/);
+
+  const withOne = auditHeaders(parseHeaders("X-XSS-Protection: 1"));
+  assert.equal(withOne.checks.find((c) => c.id === "xxss").status, "info");
+
+  const withZero = auditHeaders(parseHeaders("X-XSS-Protection: 0"));
+  assert.equal(withZero.checks.find((c) => c.id === "xxss").status, "pass");
+
+  const absent = auditHeaders(parseHeaders("Server: example"));
+  assert.equal(absent.checks.find((c) => c.id === "xxss").status, "pass");
+});
