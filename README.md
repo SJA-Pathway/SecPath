@@ -103,6 +103,10 @@ Make 50 meaningful commits this month and you'll get a certificate of appreciati
 | Website | [sjapathway.com](https://sjapathway.com) |
 | Contact | info@sjapathway.com |
 
+## Deployment
+
+The live site at [secpath.sjapathway.com](https://secpath.sjapathway.com) is served by one shared Cloudflare Worker that hosts every SJA Pathway Path site. Its source is in [`SJA-Pathway/AIPath` → `hub/`](https://github.com/SJA-Pathway/AIPath/tree/main/hub). `npm run deploy` in `site/` builds `site/dist` locally; maintainers then deploy from the hub (`cd hub && node build.mjs && npx wrangler deploy`), which picks up this repo's `site/` build.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
