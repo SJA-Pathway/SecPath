@@ -1,0 +1,19 @@
+{
+  "id": "web-app",
+  "name": "Web application starter checklist",
+  "description": "A starter checklist for testing a web application you own or are authorised in writing to test. Item ids follow OWASP WSTG categories.",
+  "items": [
+    { "id": "INFO-01", "category": "Information gathering", "title": "Server banners reveal no versions", "test": "Inspect response headers on your app for Server and X-Powered-By values.", "pass": "No version numbers are exposed." },
+    { "id": "CONF-01", "category": "Configuration", "title": "HTTPS is enforced with HSTS", "test": "Request the http:// URL and inspect the redirect and Strict-Transport-Security header.", "pass": "Permanent redirect to HTTPS and HSTS max-age of at least 180 days." },
+    { "id": "CONF-02", "category": "Configuration", "title": "Security headers are present", "test": "Paste the response headers into the SecPath header checker.", "pass": "Grade A or better." },
+    { "id": "ATHN-01", "category": "Authentication", "title": "Login is rate limited", "test": "Using a test account, submit wrong passwords repeatedly and observe responses.", "pass": "Attempts are throttled or challenged after a small number of failures." },
+    { "id": "ATHN-02", "category": "Authentication", "title": "Password policy follows NIST SP 800-63B", "test": "Review the sign-up rules and test against the SecPath password auditor.", "pass": "Minimum length enforced, common passwords blocked, no forced rotation." },
+    { "id": "ATHN-03", "category": "Authentication", "title": "Account enumeration is not possible", "test": "Compare login and reset responses for an existing test account and a non-existent one.", "pass": "Messages and timing do not reveal whether the account exists." },
+    { "id": "SESS-01", "category": "Session management", "title": "Session cookies are hardened", "test": "Inspect Set-Cookie after login.", "pass": "Secure, HttpOnly and SameSite are set; the session id changes on login." },
+    { "id": "SESS-02", "category": "Session management", "title": "Logout invalidates the session server-side", "test": "Log out, then replay a request with the old session cookie.", "pass": "The old session is rejected." },
+    { "id": "ATHZ-01", "category": "Authorisation", "title": "Object-level access is enforced", "test": "With two test accounts, request one account's resource ids as the other.", "pass": "Access is denied for objects the user does not own." },
+    { "id": "INPV-01", "category": "Input validation", "title": "Output is encoded against XSS", "test": "Submit harmless markup such as <b>test</b> in text fields of your test account.", "pass": "Input is rendered as text, not markup." },
+    { "id": "CRYP-01", "category": "Cryptography", "title": "Tokens are signed and short-lived", "test": "Paste an access token from your test account into the SecPath JWT inspector.", "pass": "Asymmetric or strong HMAC signature, exp under one hour, no sensitive claims." },
+    { "id": "ERRH-01", "category": "Error handling", "title": "Errors do not leak internals", "test": "Trigger a 404 and a validation error.", "pass": "Generic messages; no stack traces or SQL." }
+  ]
+}
