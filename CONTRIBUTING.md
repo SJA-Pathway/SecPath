@@ -56,3 +56,6 @@ For example, `feat/sec-090-contributing`. Documentation only branches can use `d
 ## Getting help
 
 If a task is unclear, ask on the issue before you build the wrong thing. Small, well tested changes are easier to review and merge than large ones.
+
+SecPath is defensive only. Contributions should help people find and fix weaknesses in systems they are authorised to test, not attack systems they do not own.
+
